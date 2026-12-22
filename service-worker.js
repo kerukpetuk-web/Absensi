@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'hadirsantri-shell-v2';
+const CACHE = 'hadirsantri-shell-v3';
 const ASSETS = ['/', '/index.html', '/styles.css', '/app.js', '/offline-store.js', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', event => {

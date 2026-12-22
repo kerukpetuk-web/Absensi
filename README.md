@@ -16,6 +16,7 @@ Sistem berbasis **Node.js**, tanpa paket pihak ketiga. Login diperiksa di server
 - Login mandiri adalah perlindungan dasar pada perangkat, bukan pengganti autentikasi server. Jangan gunakan pada perangkat bersama atau tidak tepercaya.
 - Akun awal edisi mandiri: username `ahmad hilmi`, password `4hmad01#`. Petunjuk login juga tampil pada halaman masuk; ubah password segera melalui **Pengaturan & Akun**.
 - Admin edisi mandiri dapat mengunduh dan memulihkan backup JSON melalui **Pengaturan & Akun**. Backup memuat daftar santri, riwayat absensi, identitas lembaga, akun, dan hash password; pemulihan mengganti seluruh data lokal. Simpan file dengan aman.
+- Di Android, buka file yang sudah diunduh dari aplikasi Files/Downloads, bukan pratinjau WhatsApp. Pada menu **Scan Barcode**, gunakan **Foto Barcode** untuk membuka kamera sistem; izin kamera video langsung dapat diblokir browser ketika file dibuka dengan alamat `file://`. Pastikan barcode fokus, cukup terang, dan memenuhi foto.
 
 ## Menjalankan di Windows
 1. Instal **Node.js 20 atau yang lebih baru**.
@@ -36,7 +37,7 @@ Empat akun sesuai permintaan pengguna telah dibuat sebagai akun awal pada pemaka
 ## Batasan penting
 - Mode awal hanya mendengarkan di `127.0.0.1:3000`, **hanya bisa diakses dari komputer server itu sendiri**. Data bersama lintas perangkat membutuhkan server Node.js yang berjalan terus dan deployment HTTPS, bukan sekadar mengunggah file ke GitHub Pages.
 - Untuk mengakses dari ponsel atau perangkat lain, jalankan server pada komputer yang dapat dijangkau di jaringan lalu letakkan di balik HTTPS reverse proxy. Buka URL HTTPS itu dan login terlebih dahulu pada setiap perangkat agar aplikasi dan data terakhir tersimpan untuk penggunaan offline.
-- Kamera membutuhkan izin pengguna serta **HTTPS atau localhost**. Fitur browser `BarcodeDetector` belum didukung oleh semua browser maupun semua format barcode. USB scanner keyboard dan input manual adalah alternatif.
+- Kamera video langsung membutuhkan izin pengguna serta **HTTPS atau localhost**. Pada edisi HTML mandiri/file lokal, Android dapat memblokir akses video langsung; gunakan tombol **Foto Barcode** untuk membuka kamera ponsel dan membaca Code 39 dari foto. Foto perlu fokus, cukup terang, dan barcode terlihat utuh. Jika tetap gagal, gunakan scanner USB atau input manual.
 - Barcode **bukan alat bukti identitas yang aman**: kartu dapat disalin, petugas harus memantau pemindaian.
 - Untuk satu santri, pencatatan dengan status Hadir dibatasi satu kali per tanggal WITA; tidak merekam Sakit/Izin/Alpa.
 - Jam dan tanggal bersumber dari server dengan zona `Asia/Makassar` (WITA UTC+8), bukan jam pada perangkat pemindai.
