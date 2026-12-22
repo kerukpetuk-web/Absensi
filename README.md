@@ -2,6 +2,14 @@
 
 Sistem berbasis **Node.js**, tanpa paket pihak ketiga. Login diperiksa di server, sandi disimpan dalam bentuk hash `scrypt` dengan salt berbeda setiap akun, dan sesi menggunakan cookie HttpOnly.
 
+## Menggunakan aplikasi secara offline
+- Buka aplikasi dan masuk saat online setidaknya sekali pada setiap perangkat/browser. Aplikasi memasang service worker dan menyimpan antarmuka serta data terakhir yang dimuat di perangkat tersebut.
+- Pada Windows, Android, dan iPhone/iPad gunakan browser modern. Untuk instalasi seperti aplikasi, gunakan **Install app / Add to Home Screen** jika tersedia. Service worker dan kamera memerlukan HTTPS, kecuali `localhost`.
+- Data santri dan absensi yang dibuat atau diedit saat offline disimpan di perangkat, lalu dikirim ke server berurutan saat koneksi kembali. Status koneksi di bagian atas menunjukkan jumlah perubahan yang menunggu sinkronisasi. Jangan hapus data situs/browser sebelum status kembali tersinkron.
+- Kartu barcode santri baru sebaiknya dicetak setelah sinkronisasi selesai agar kode yang dicetak sesuai dengan data server, terutama jika perangkat lain juga menambah santri saat Anda offline.
+- Akun/password dan pengaturan identitas memerlukan koneksi server; fitur tersebut tetap tersedia saat online. Login offline hanya dapat dilakukan untuk akun yang sebelumnya berhasil login di perangkat itu.
+- Data offline tersimpan lokal di browser dan tidak dibagikan antarperangkat sampai tersinkron. Lakukan backup server seperti biasa; cache offline bukan pengganti backup database.
+
 ## Menjalankan di Windows
 1. Instal **Node.js 20 atau yang lebih baru**.
 2. Ekstrak folder ZIP ini.
@@ -20,6 +28,7 @@ Empat akun sesuai permintaan pengguna telah dibuat sebagai akun awal pada pemaka
 
 ## Batasan penting
 - Mode awal hanya mendengarkan di `127.0.0.1:3000`, **hanya bisa diakses dari komputer server itu sendiri**. Data bersama lintas perangkat membutuhkan server Node.js yang berjalan terus dan deployment HTTPS, bukan sekadar mengunggah file ke GitHub Pages.
+- Untuk mengakses dari ponsel atau perangkat lain, jalankan server pada komputer yang dapat dijangkau di jaringan lalu letakkan di balik HTTPS reverse proxy. Buka URL HTTPS itu dan login terlebih dahulu pada setiap perangkat agar aplikasi dan data terakhir tersimpan untuk penggunaan offline.
 - Kamera membutuhkan izin pengguna serta **HTTPS atau localhost**. Fitur browser `BarcodeDetector` belum didukung oleh semua browser maupun semua format barcode. USB scanner keyboard dan input manual adalah alternatif.
 - Barcode **bukan alat bukti identitas yang aman**: kartu dapat disalin, petugas harus memantau pemindaian.
 - Untuk satu santri, pencatatan dengan status Hadir dibatasi satu kali per tanggal WITA; tidak merekam Sakit/Izin/Alpa.

@@ -3,11 +3,59 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state={user:null,config:null,students:[],attendance:[],users:[],page:'dashboard',camera:null,running:false,busy:false,lastScan:'',lastScanAt:0};
 const titles={dashboard:['Dashboard Kehadiran','Pantau kegiatan dan presensi santri setiap hari.'],scan:['Pemindai Barcode','Scan kartu santri untuk mencatat waktu kehadiran.'],students:['Data Santri','Kelola identitas, kode unik, dan kartu barcode.'],attendance:['Rekap Absensi','Lihat daftar hadir beserta tanggal dan waktu.'],settings:['Pengaturan Sistem','Sesuaikan identitas lembaga dan kelola akses pengguna.']};
+let serverReachable=true;
 const witaDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function today(){const p={};for(const a of new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()))p[a.type]=a.value;return `${p.year}-${p.month}-${p.day}`;}
 function clock(){const d=new Date();$('live-clock').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d)+' WITA';$('date-chip').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',day:'numeric',month:'long',year:'numeric'}).format(d);}
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3400);}
-async function request(url,method='GET',body){const res=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:body?JSON.stringify(body):undefined});let json;try{json=await res.json();}catch{throw Error('Server tidak memberi respons JSON.');}if(!res.ok){if(res.status===401&&url!=='/api/login')showLogin();throw Error(json.error||'Permintaan gagal');}return json;}
+async function request(url,method='GET',body){
+  const options={method,headers:body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:body?JSON.stringify(body):undefined};
+  let res;
+  if(navigator.onLine&&url!=='/api/login'&&url!=='/api/logout'&&await OfflineStore.pending()){
+    const synced=await OfflineStore.sync(item=>fetch(item.url,{method:item.method,headers:item.body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:item.body?JSON.stringify(item.body):undefined}));
+    if(synced.pending){serverReachable=Boolean(synced.error);return offlineResponse(url,method,body);}
+  }
+  try{
+    res=await fetch(url,options);
+  }catch(error){
+    if(!(error instanceof TypeError))throw error;
+    serverReachable=false;
+    return offlineResponse(url,method,body);
+  }
+  serverReachable=true;
+  let json;try{json=await res.json();}catch{throw Error('Server tidak memberi respons JSON.');}
+  if(!res.ok){if(res.status===401&&url!=='/api/login')showLogin();throw Error(json.error||'Permintaan gagal');}
+  if(url==='/api/login')await OfflineStore.recordOnlineLogin(body.username,body.password,json.user);
+  if(url==='/api/data')await OfflineStore.recordOnlineData(json);
+  if(url==='/api/account/self')await OfflineStore.recordOnlineAccount(json.user.username,body.newPassword||body.currentPassword,json.user);
+  if(url==='/api/logout')await OfflineStore.localRequest(url,method,body);
+  updateConnectionStatus();
+  return json;
+}
+async function offlineResponse(url,method,body){
+  const result=await OfflineStore.localRequest(url,method,body);
+  if(result.status===401&&url!=='/api/login')showLogin();
+  if(result.status<200||result.status>=300)throw Error(result.body.error||'Permintaan gagal');
+  updateConnectionStatus();
+  return result.body;
+}
+async function updateConnectionStatus(){
+  const el=$('connection-status');if(!el)return;
+  const pending=await OfflineStore.pending();
+  const online=navigator.onLine&&serverReachable;
+  el.classList.toggle('offline',!online);
+  el.classList.toggle('pending',pending>0);
+  el.textContent=!online?`Offline · ${pending} perubahan tersimpan`:pending?`Online · ${pending} perubahan menunggu sinkronisasi`:'Online · data tersinkron';
+}
+async function syncPending(){
+  if(!navigator.onLine)return updateConnectionStatus();
+  const result=await OfflineStore.sync(item=>fetch(item.url,{method:item.method,headers:item.body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:item.body?JSON.stringify(item.body):undefined}));
+  if(result.pending)serverReachable=Boolean(result.error);
+  else serverReachable=true;
+  await updateConnectionStatus();
+  if(result.error)toast(result.error);
+  if(result.count&&result.pending===0&&state.user){await refresh();toast(`${result.count} perubahan offline berhasil disinkronkan.`);}
+}
 async function refresh(){const x=await request('/api/data');Object.assign(state,{user:x.user,config:x.config,students:x.students,attendance:x.attendance,users:x.users});$('user-label').textContent=x.user.username;$('role-label').textContent=x.user.role==='admin'?'Administrator':'Petugas';$('school-name-mini').textContent=x.config.name;const brand=document.querySelector('.sidebar .badge-logo');if(brand)brand.innerHTML=x.config.logo?`<img alt="Logo" src="${x.config.logo}">`:'۞';document.querySelectorAll('.admin-only').forEach(el=>el.hidden=x.user.role!=='admin');render();}
 function showLogin(){$('login-screen').hidden=false;$('app').hidden=true;stopCamera();state.user=null;}
 async function showApp(){$('login-screen').hidden=true;$('app').hidden=false;await refresh();navigate('dashboard');}
@@ -32,4 +80,4 @@ function stopCamera(){state.running=false;if(state.camera){state.camera.getTrack
 function csvDownload(){const list=attendanceFiltered();const table=[['Tanggal','Jam WITA','NIS','Nama','Status','Petugas'],...list.map(a=>[a.date,a.time,a.nis,a.name,a.status,a.by])];const csv=table.map(row=>row.map(x=>{let t=String(x??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Rekap_Absensi_Santri.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function bind(){document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));$('toggle-menu').addEventListener('click',()=>document.querySelector('.sidebar').classList.toggle('open'));$('login-form').addEventListener('submit',async e=>{e.preventDefault();$('login-error').textContent='';try{await request('/api/login','POST',{username:$('login-user').value,password:$('login-pass').value});$('login-pass').value='';await showApp();}catch(err){$('login-error').textContent=err.message;}});$('logout').addEventListener('click',async()=>{try{await request('/api/logout','POST',{});}catch{}showLogin();});$('add-student').addEventListener('click',()=>studentModal(null));for(const id of ['close-student','cancel-student'])$(id).addEventListener('click',()=>$('dialog-student').close());$('student-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('student-id').value,payload={nis:$('s-nis').value,name:$('s-name').value,kelas:$('s-kelas').value,gender:$('s-gender').value,parent:$('s-parent').value};try{const r=await request(id?'/api/students/'+id:'/api/students',id?'PUT':'POST',payload);$('dialog-student').close();await refresh();toast('Data santri tersimpan.');if(!id)cardModal(r.student);}catch(err){toast(err.message);}});$('student-table').addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;const id=btn.dataset.card||btn.dataset.edit||btn.dataset.delete,st=state.students.find(s=>s.id===id);if(!st)return;if(btn.dataset.card)cardModal(st);else if(btn.dataset.edit)studentModal(st);else if(btn.dataset.delete&&confirm(`Hapus ${st.name}? Riwayat absensi sebelumnya dipertahankan.`)){try{await request('/api/students/'+id,'DELETE');await refresh();toast('Santri dihapus.');}catch(err){toast(err.message);}}});for(const id of ['close-card','close-card-2'])$(id).addEventListener('click',()=>$('dialog-card').close());$('print-barcode').addEventListener('click',()=>window.print());$('search-student').addEventListener('input',renderStudents);$('filter-date').addEventListener('change',renderAttendance);$('show-all').addEventListener('click',()=>{$('filter-date').value='';renderAttendance();});$('export-csv').addEventListener('click',csvDownload);$('scan-form').addEventListener('submit',e=>{e.preventDefault();markPresent($('scan-code').value);});$('start-camera').addEventListener('click',startCamera);$('stop-camera').addEventListener('click',stopCamera);
 $('config-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/config','POST',{name:$('config-name').value,address:$('config-address').value,logo:state.config.logo});await refresh();toast('Identitas madrasah diperbarui.');}catch(err){toast(err.message);}});$('config-logo').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg'].includes(f.type)||f.size>450000){toast('Logo harus JPG/PNG maks. 450KB');return;}const r=new FileReader();r.onload=()=>{state.config.logo=r.result;renderLogoPreview();toast('Logo dipilih. Klik Simpan Pengaturan.');};r.readAsDataURL(f);});$('clear-logo').addEventListener('click',()=>{state.config.logo='';renderLogoPreview();toast('Klik Simpan Pengaturan untuk menyimpan perubahan.');});$('self-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/account/self','POST',{username:$('self-name').value,currentPassword:$('self-old').value,newPassword:$('self-new').value});$('self-old').value='';$('self-new').value='';await refresh();toast('Akun diperbarui.');}catch(err){toast(err.message);}});$('add-user-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/users','POST',{username:$('new-user').value,password:$('new-pass').value,role:$('new-role').value});$('add-user-form').reset();await refresh();toast('Akun ditambahkan.');}catch(err){toast(err.message);}});$('user-list').addEventListener('click',async e=>{const btn=e.target.closest('[data-remove-user]');if(!btn)return;const u=state.users.find(x=>x.id===btn.dataset.removeUser);if(!u||!confirm(`Hapus akun ${u.username}?`))return;try{await request('/api/users/'+u.id,'DELETE');await refresh();toast('Akun dihapus.');}catch(err){toast(err.message);}});}
-bind();clock();setInterval(clock,1000);request('/api/me').then(showApp).catch(()=>showLogin());
+bind();clock();setInterval(clock,1000);updateConnectionStatus();if('serviceWorker'in navigator)navigator.serviceWorker.register('/service-worker.js').catch(()=>{});window.addEventListener('online',()=>{serverReachable=true;syncPending();});window.addEventListener('offline',updateConnectionStatus);request('/api/me').then(showApp).catch(()=>showLogin());

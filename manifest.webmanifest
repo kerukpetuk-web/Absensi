@@ -1,0 +1,19 @@
+{
+  "name": "HadirSantri | Absensi MDT",
+  "short_name": "HadirSantri",
+  "description": "Aplikasi absensi santri yang dapat digunakan secara offline.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f8f7",
+  "theme_color": "#113a34",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
