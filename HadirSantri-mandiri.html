@@ -1,0 +1,361 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#113a34"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HadirSantri"><title>HadirSantri | Absensi MDT</title><style>
+:root{font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#173c39;background:#f5f8f7;font-size:14px}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-weight:850;letter-spacing:-1.2px}h2{font-size:21px}h3{font-size:16px}p{line-height:1.6}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6cc6ae;outline-offset:2px}input,select,textarea{border:1px solid #dbe8e3;border-radius:10px;background:white;color:#25473f;padding:11px 13px;min-width:0;width:100%}textarea{resize:vertical}label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:#647f78;margin:13px 0}.primary,.outline,.ghost,.danger{border:0;font-size:12px;font-weight:760;border-radius:10px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.primary{background:#087c61;color:white;box-shadow:0 5px 15px #087c6122}.primary:hover{background:#096b55}.outline{border:1px solid #d7e5df;background:#fff;color:#2f5a50}.ghost{background:transparent;color:#0c8a6c}.danger{background:#fff1f1;color:#a52d36;border:1px solid #f8d7da}.wide{width:100%}.muted{color:#94a9a2;font-size:12px}.error{color:#c24137;font-size:12px}.eyebrow{color:#0c9775;font-size:10px;letter-spacing:1.8px;font-weight:850}.login-screen{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;background:white}.login-card{max-width:470px;width:100%;padding:9vh 55px;margin:auto}.badge-logo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#096a59;color:#e6dc9b;font-size:26px;flex-shrink:0}.login-card .badge-logo{width:60px;height:60px;border-radius:17px;font-size:32px;margin-bottom:27px}.login-card h1{font-size:39px;margin:11px 0}.login-card h1 span{color:#08a07b}.login-card p{color:#82938e;font-size:13px;margin:0 0 30px}.login-card form{background:white}.login-card .primary{margin:14px 0}.login-card small{font-size:11px;color:#a0afa9}.login-accent{color:white;background:radial-gradient(ellipse at 85% 25%,#20aa83 0%,#12634f 40%,#0c3a32 100%);padding:18%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.decor-circle{font-size:105px;color:#f6dfaa;border:1px solid #ffffff40;display:grid;place-items:center;width:190px;height:190px;border-radius:50%;margin-bottom:45px;filter:drop-shadow(0 10px 30px #063c3899)}.login-accent h2{font-size:36px;letter-spacing:-1px;line-height:1.2;margin-bottom:15px}.login-accent>p{color:#c7e7dc;font-size:14px;max-width:430px}.accent-stat{padding-top:35px;border-top:1px solid #ffffff30;margin-top:35px;color:#e6f3ee;font-size:11px}.accent-stat span{margin:0 8px;color:#8fe6c8}.sidebar{background:#113a34;color:#dceae6;width:244px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:30}.logo{height:84px;display:flex;align-items:center;padding:22px 19px;gap:11px;border-bottom:1px solid #ffffff12}.logo b{display:block;font-size:17px;color:white}.logo small{display:block;font-size:9px;color:#8ca99f;letter-spacing:1.5px;margin-top:3px}.nav-caption{letter-spacing:1.7px;font-size:10px;font-weight:700;color:#86a59c;margin:26px 25px 9px}.sidebar nav{padding:0 12px}.nav{width:100%;background:none;color:#c4d9d1;border:none;text-align:left;display:flex;align-items:center;gap:13px;border-radius:10px;padding:12px 17px;font-weight:650}.nav span{font-size:13px}.nav.active{background:#117b64;color:white}.nav:hover{background:#237763}.side-footer{margin-top:auto;border-top:1px solid #ffffff21;padding:22px;display:flex;justify-content:space-between;align-items:center}.side-footer small{color:#a9dcca;font-size:11px}.side-footer button{background:none;color:#f0fbf7;border:0;font-size:11px;font-weight:750}.main-workspace{margin-left:244px;min-height:100vh;display:flex;flex-direction:column}.topbar{height:73px;background:white;border-bottom:1px solid #e4ede9;display:flex;justify-content:space-between;align-items:center;padding:0 34px}.crumb{font-size:10px;letter-spacing:1.1px;color:#a7b7b0;font-weight:750}.crumb strong{color:#207663}.crumb i{font-style:normal;margin:0 9px}.account{display:flex;align-items:center;gap:12px}.account #live-clock{color:#8da29a;font-size:12px;margin-right:12px}.account strong{display:block;font-size:12px}.account small{display:block;color:#9fb3ab;font-size:10px;margin-top:4px}.user-avatar{display:grid;place-items:center;border-radius:50%;width:37px;height:37px;background:#ecf7f2}.hamburger{display:none;border:0;background:none;font-size:20px}.main-workspace main{flex:1;padding:33px;max-width:1580px;width:100%;margin:0 auto}.page-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}.page-header h1{font-size:28px;margin:8px 0 5px}.page-header p{font-size:13px;color:#8ba29b}.date-chip{background:#eaf7f0;color:#0a7a61;border:1px solid #d5ebdf;padding:10px 15px;border-radius:11px;font-size:12px;font-weight:700}.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.stat-card,.card{background:white;border:1px solid #e3ede8;border-radius:16px;box-shadow:0 6px 20px #284d3810}.stat-card{padding:23px;display:flex;flex-direction:column;gap:6px}.icon{height:38px;width:38px;display:grid;place-items:center;font-size:23px;border-radius:10px;margin-bottom:9px}.green{background:#e1f6e9;color:#0e8b61}.teal{background:#e7f7f8;color:#148c94}.amber{background:#fff3dc;color:#b07920}.blue{background:#eaf0ff;color:#5275b7}.stat-card small{font-size:10px;color:#8aa299;letter-spacing:1.1px;font-weight:bold}.stat-card h2{font-size:32px;letter-spacing:-1px}.stat-card>span:last-child{color:#a7b7af;font-size:11px}.two-col{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-top:20px;align-items:start}.card{padding:24px}.card-title{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px;gap:10px}.card-title h3{margin-bottom:6px}.card-title p,.card>p{color:#91a59d;font-size:12px}.recent-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #f0f3f3;padding:13px 0}.recent-item:last-child{border:0}.initial{height:36px;width:36px;border-radius:11px;background:#e4f5ed;color:#0c745c;display:grid;place-items:center;font-weight:850}.recent-item div:nth-child(2){flex:1}.recent-item strong{display:block;font-size:12px}.recent-item small{display:block;color:#9faea8;font-size:11px;margin-top:5px}.recent-item b{color:#0f8c66;font-size:12px}.quick-card{text-align:center}.quick-card h3{text-align:left}.quick-card p{text-align:left}.quick-symbol{font-size:77px;color:#087c61;background:#effaf4;border:1px dashed #9ccdb6;border-radius:15px;padding:20px;margin:22px 0}.tip{text-align:left;color:#8eaaa0;font-size:11px;margin-top:18px}.section-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.section-actions p{font-size:12px;color:#91a59d;margin-top:5px}.filter-row{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}.filter-row input[type=search]{width:min(390px,100%)}.filter-row label{display:flex;align-items:center;flex-direction:row;margin:0}.filter-row label input{width:190px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{background:#f4f9f6;color:#6e887f;font-size:11px;padding:14px 12px;white-space:nowrap}td{border-bottom:1px solid #edf3f0;padding:15px 12px}tr:last-child td{border-bottom:0}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.button-row.right{justify-content:flex-end}.row-buttons{display:flex;gap:5px;flex-wrap:wrap}.row-buttons button{padding:7px 9px;font-size:11px}.status{border-radius:22px;padding:5px 10px;background:#e5f6ec;color:#15835e;font-weight:750;font-size:11px}.empty{text-align:center;padding:30px;color:#95a9a2;font-size:12px}.scan-frame{height:290px;border-radius:16px;background:linear-gradient(135deg,#0b2c2b,#164942);position:relative;overflow:hidden;margin:17px 0;display:grid;place-items:center;color:#c5e8dd}.scan-frame video{height:100%;width:100%;object-fit:cover}.scan-frame #camera-hint{position:absolute;bottom:13px;background:#00362bbb;color:#bcedd6;padding:6px 10px;font-size:11px;border-radius:20px}.scan-guide{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.scan-guide div{border:2px solid #65e9ac;box-shadow:0 0 15px #49ffaa6b;border-radius:11px;height:60%;width:77%;background:transparent}.scan-result{padding:44px 20px;background:#f5f9f6;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;margin-top:18px}.scan-result.success{background:#e6f9ed;color:#067952}.scan-result.error{background:#ffefec;color:#a33d35}.scan-result .big-check{font-size:66px;color:#13866a}.scan-result p{font-size:12px;color:#80978d}.mini-guide{border-top:1px solid #edf3f1;
+padding-top:18px;margin-top:19px;font-size:12px}.mini-guide p{margin-top:9px;color:#7f9c90}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.logo-preview{border:1px dashed #c9dfd4;border-radius:11px;min-height:85px;display:grid;place-items:center;background:#f8fbf9;font-size:12px;color:#abbbb4;padding:12px;margin-bottom:12px}.logo-preview img{max-height:90px;max-width:220px;object-fit:contain}.config-logo{width:55px;height:55px;object-fit:contain}.users-row{padding:13px 0;border-bottom:1px solid #eef2f0;display:flex;align-items:center;gap:8px;justify-content:space-between}.users-row b{font-size:12px}.users-row small{display:block;color:#9bada6;font-size:10px;margin-top:4px}.footer{text-align:center;color:#a6b7af;font-size:11px;padding:18px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.span-two{grid-column:span 2}dialog{border:1px solid #d6e5dc;border-radius:18px;box-shadow:0 20px 80px #0d342b5b;padding:25px;width:min(565px,95vw)}dialog::backdrop{background:#082b2b99}.dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.print-card{text-align:center;background:#fff;padding:22px;border:1px solid #d7e4dd;border-radius:15px;max-width:470px;margin:auto}.print-card h3{font-size:15px}.print-card small{display:block;color:#78958a;margin:7px}.print-card svg{width:100%;height:auto;display:block;margin:12px auto}.print-card .barcode-number{font-weight:900;letter-spacing:2px}.print-card img{max-width:65px;max-height:65px;object-fit:contain}.print-card p{font-size:12px}.print-card .card-headline{display:flex;align-items:center;justify-content:center;gap:12px}.print-card .card-headline strong{font-size:15px}.print-card .card-headline span{font-size:10px;color:#879e95}.print-card .divider{border-top:1px solid #d7e4dd;margin:16px 0}#toast{display:none;position:fixed;bottom:24px;right:24px;background:#0d4c3c;color:white;z-index:80;padding:15px 20px;border-radius:11px;box-shadow:0 10px 30px #0002;font-weight:700;font-size:12px;max-width:350px}@media(max-width:1130px){.stat-row{grid-template-columns:repeat(2,1fr)}.two-col,.settings-grid{grid-template-columns:1fr}}@media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:none}.main-workspace{margin-left:0}.topbar{padding:0 18px}.hamburger{display:block}.crumb{display:none}.main-workspace main{padding:21px 15px}.login-screen{grid-template-columns:1fr}.login-accent{display:none}}@media(max-width:520px){.login-card{padding:30px 22px}.stat-row{gap:9px}.stat-card{padding:15px}.stat-card h2{font-size:26px}.card{padding:17px}.date-chip{display:none}.page-header h1{font-size:24px}.field-grid{grid-template-columns:1fr}.span-two{grid-column:span 1}.account #live-clock{display:none}}@media print{@page{size:A4;margin:12mm}body{background:white}.no-print,.sidebar,.topbar,.main-workspace,.login-screen,#app{display:none!important}dialog:not(#dialog-card){display:none!important}#dialog-card{display:block!important;position:static;border:0;box-shadow:none;width:100%;max-width:100%;margin:0;padding:0}#dialog-card>.dialog-heading{display:none}.print-card{box-shadow:none;border:1px solid #aaa;max-width:120mm;padding:12mm}.print-card svg{height:35mm}#toast{display:none!important}}
+
+.sidebar .badge-logo img{max-width:37px;max-height:37px;object-fit:contain}
+.connection-status{font-size:11px;font-weight:700;color:#16815e;white-space:nowrap}.connection-status.offline{color:#a46b1b}.connection-status.pending{color:#9a6b1f}.connection-status.standalone{color:#5275b7}@media(max-width:800px){.connection-status{font-size:10px}}@media(max-width:520px){.connection-status{max-width:125px;white-space:normal;text-align:center;line-height:1.35}}
+
+</style></head><body>
+<div id="login-screen" class="login-screen"><div class="login-card"><div class="badge-logo">۞</div><span class="eyebrow">SISTEM KEHADIRAN MADRASAH</span><h1>Hadir<span>Santri.</span></h1><p>Masuk untuk mengelola data santri dan merekam kehadiran dengan barcode.</p><form id="login-form"><label>Username<input id="login-user" autocomplete="username" required placeholder="Nama pengguna"></label><label>Password<input id="login-pass" type="password" autocomplete="current-password" required placeholder="Kata sandi"></label><span id="login-error" class="error"></span><button class="primary wide">Masuk ke Dashboard →</button></form><small>Hanya pengguna terdaftar yang dapat mengakses aplikasi.</small></div><div class="login-accent"><div class="decor-circle">✦</div><h2>Disiplin hadir.<br>Belajar lebih baik.</h2><p>Akuntabilitas kehadiran, pencatatan otomatis, dan kartu barcode setiap santri dalam pengalaman yang sederhana.</p><div class="accent-stat"><b>01</b> Pindai barcode <span>·</span> <b>02</b> Catat waktu <span>·</span> <b>03</b> Rekap otomatis</div></div></div>
+<div id="app" hidden><aside class="sidebar no-print"><div class="logo"><span class="badge-logo">۞</span><span><b>HadirSantri</b><small>MDT ATTENDANCE SYSTEM</small></span></div><p class="nav-caption">MENU UTAMA</p><nav><button class="nav active" data-page="dashboard">◫ <span>Dashboard</span></button><button class="nav" data-page="scan">▣ <span>Scan Barcode</span></button><button class="nav" data-page="students">♙ <span>Data Santri</span></button><button class="nav" data-page="attendance">▤ <span>Rekap Absensi</span></button></nav><p class="nav-caption">PENGELOLAAN</p><nav><button class="nav" data-page="settings">⚙ <span>Pengaturan & Akun</span></button></nav><div class="side-footer"><small>● Sistem aktif</small><button id="logout">Keluar ↗</button></div></aside><div class="main-workspace"><header class="topbar no-print"><button class="hamburger" id="toggle-menu" aria-label="Buka menu">☰</button><span class="crumb">APLIKASI ABSENSI <i>/</i> <strong id="crumb-page">Dashboard</strong></span><span id="connection-status" class="connection-status" role="status">Memeriksa koneksi…</span><div class="account"><span id="live-clock"></span><span class="user-avatar">👤</span><div><strong id="user-label">Petugas</strong><small id="role-label">Operator</small></div></div></header><main><div class="page-header no-print"><div><span class="eyebrow">SELAMAT DATANG • <span id="school-name-mini"></span></span><h1 id="page-title">Dashboard Kehadiran</h1><p id="page-sub">Pantau kegiatan dan presensi santri setiap hari.</p></div><div id="date-chip" class="date-chip"></div></div>
+<section class="page" id="page-dashboard"><div class="stat-row"><div class="stat-card"><span class="icon green">♙</span><small>TOTAL SANTRI</small><h2 id="stat-students">0</h2><span>Santri terdaftar</span></div><div class="stat-card"><span class="icon teal">✓</span><small>HADIR HARI INI</small><h2 id="stat-present">0</h2><span>Absensi terekam</span></div><div class="stat-card"><span class="icon amber">◷</span><small>BELUM TERCATAT</small><h2 id="stat-missing">0</h2><span>Santri belum dipindai</span></div><div class="stat-card"><span class="icon blue">▤</span><small>PERSENTASE HADIR</small><h2 id="stat-rate">0%</h2><span>Data hari ini</span></div></div><div class="two-col"><article class="card"><div class="card-title"><div><h3>Kehadiran Terkini</h3><p>Entri terakhir yang diterima server</p></div><button class="ghost" data-page="attendance">Lihat semua →</button></div><div id="recent-list"></div></article><article class="card quick-card"><h3>Absensi Cepat</h3><p>Pindai barcode melalui kamera atau gunakan pemindai USB yang bekerja seperti keyboard.</p><div class="quick-symbol">▣</div><button class="primary wide" data-page="scan">Buka Pemindai →</button><div class="tip">Tanggal dan waktu dicatat otomatis mengikuti WITA (UTC+8).</div></article></div></section>
+<section class="page" id="page-scan" hidden><div class="two-col"><article class="card"><div class="card-title"><div><h3>Scan Kehadiran</h3><p>Barcode Code 39, satu kali hadir per santri setiap hari</p></div></div><div class="scan-frame"><video id="camera-video" autoplay muted playsinline></video><div class="scan-guide"><div></div></div><span id="camera-hint">Kamera belum aktif</span></div><div class="button-row"><button class="primary" id="start-camera">▶ Aktifkan Kamera</button><button class="outline" id="stop-camera">■ Hentikan</button></div><form id="scan-form"><label>Masukkan kode barcode / NIS (scanner USB atau manual)<input id="scan-code" autofocus autocomplete="off" placeholder="Scan barcode di sini lalu Enter"></label><button class="primary wide">✓ Catat Kehadiran</button></form><p class="muted">Jika kamera tidak mendukung BarcodeDetector, gunakan scanner USB atau ketik kode.</p></article><article class="card"><h3>Hasil Pemindaian</h3><div id="scan-result" class="scan-result"><span class="big-check">▣</span><b>Siap menerima barcode</b><p>Identitas santri dan jam akan muncul setelah berhasil.</p></div><div class="mini-guide"><b>Alur absensi</b><p>1. Tambahkan santri pada menu Data Santri.</p><p>2. Cetak kartu barcode santri.</p><p>3. Scan kartu saat santri hadir.</p><p>4. Periksa rekap kehadiran.</p></div></article></div></section>
+<section class="page" id="page-students" hidden><div class="section-actions"><div><h2>Data Santri</h2><p>Kode barcode dibuat otomatis saat santri disimpan.</p></div><button class="primary" id="add-student">＋ Tambah Santri</button></div><article class="card"><div class="filter-row"><input id="search-student" type="search" placeholder="Cari NIS, nama, kelas atau kode..."><span id="student-total" class="muted"></span></div><div class="table-scroll"><table><thead><tr><th>NIS</th><th>Nama Santri</th><th>Kelas</th><th>Barcode ID</th><th>Aksi</th></tr></thead><tbody id="student-table"></tbody></table></div></article></section>
+<section class="page" id="page-attendance" hidden><div class="section-actions"><div><h2>Rekapitulasi Absensi</h2><p>Tanggal dan jam tercatat secara otomatis pada server.</p></div><button id="export-csv" class="outline">↓ Ekspor CSV</button></div><article class="card"><div class="filter-row"><label>Pilih Tanggal<input id="filter-date" type="date"></label><button class="outline" id="show-all">Semua Tanggal</button><span id="attendance-total" class="muted"></span></div><div class="table-scroll"><table><thead><tr><th>Tanggal</th><th>Waktu WITA</th><th>NIS</th><th>Nama Santri</th><th>Status</th><th>Dicatat oleh</th></tr></thead><tbody id="attendance-table"></tbody></table></div></article></section>
+<section class="page" id="page-settings" hidden><div class="settings-grid"><article class="card admin-only"><h3>Identitas Madrasah</h3><form id="config-form"><label>Nama lembaga<input id="config-name" maxlength="130" required></label><label>Alamat / keterangan lembaga<textarea id="config-address" maxlength="250" rows="3"></textarea></label><label>Unggah logo (PNG/JPG maksimal 450 KB)<input id="config-logo" type="file" accept="image/png,image/jpeg"></label><div id="logo-preview" class="logo-preview"></div><button type="button" id="clear-logo" class="outline">Hapus Logo</button><button class="primary wide">Simpan Pengaturan</button></form></article><article class="card"><h3>Akun Saya</h3><p class="muted">Ubah username dan/atau password sendiri. Masukkan password saat ini.</p><form id="self-form"><label>Username baru<input id="self-name" required minlength="2" maxlength="70"></label><label>Password saat ini<input id="self-old" type="password" required></label><label>Password baru (kosongkan jika tidak mengubah)<input id="self-new" type="password" minlength="8" placeholder="Minimal 8 karakter"></label><button class="primary wide">Perbarui Akun</button></form></article><article class="card admin-only"><h3>Tambah Akun Petugas</h3><p class="muted">Maksimal 12 akun. Hanya administrator dapat mengelola akun.</p><form id="add-user-form"><label>Username<input id="new-user" required minlength="2" maxlength="70"></label><label>Password<input id="new-pass" type="password" required minlength="8"></label><label>Peran<select id="new-role"><option value="petugas">Petugas</option><option value="admin">Administrator</option></select></label><button class="primary wide">＋ Tambah Akun</button></form></article><article class="card admin-only"><h3>Pengguna Terdaftar</h3><div id="user-list"></div></article></div></section>
+</main><footer class="footer no-print">HadirSantri · Sistem absensi madrasah · Data offline disinkronkan saat koneksi tersedia</footer></div></div>
+<dialog id="dialog-student"><form id="student-form"><div class="dialog-heading"><h2 id="student-dialog-title">Tambah Santri</h2><button id="close-student" type="button" class="ghost">✕</button></div><input type="hidden" id="student-id"><div class="field-grid"><label>Nomor Induk (NIS) *<input id="s-nis" maxlength="40" required></label><label>Nama santri *<input id="s-name" maxlength="120" required></label><label>Kelas<input id="s-kelas" maxlength="60" placeholder="III Awaliyah"></label><label>Jenis Kelamin<select id="s-gender"><option>Laki-laki</option><option>Perempuan</option></select></label><label class="span-two">Orang tua / Wali<input id="s-parent" maxlength="120"></label></div><div class="button-row right"><button type="button" class="outline" id="cancel-student">Batal</button><button class="primary">Simpan Santri</button></div></form></dialog>
+<dialog id="dialog-card"><div class="dialog-heading"><h2>Kartu Barcode Santri</h2><button id="close-card" class="ghost" type="button">✕</button></div><div id="print-card" class="print-card"></div><div class="button-row right no-print"><button class="outline" id="close-card-2">Tutup</button><button class="primary" id="print-barcode">⎙ Cetak Kartu</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script>window.STANDALONE_OFFLINE=true;
+'use strict';
+(() => {
+  const DB_NAME = 'hadirsantri-standalone-v2';
+  const STORE = 'state';
+  const KEY = 'app';
+  const SEED = [
+    ['ahmad hilmi', '4hmad01#', 'admin'],
+    ['tari', 'T4ri02#', 'petugas'],
+    ['amrul', '4mrul03#', 'petugas'],
+    ['icaq', 'ic404#', 'petugas']
+  ];
+  let opening;
+
+  function openDb() {
+    if (!opening) opening = new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore(STORE);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    return opening;
+  }
+
+  const digest = async (password, salt) => {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 180000, hash: 'SHA-256' }, key, 256);
+    return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('');
+  };
+  const newAccount = async (username, password, role) => {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    return { id: crypto.randomUUID(), username, role, salt, hash: await digest(password, salt), active: true };
+  };
+  const cleanUser = user => ({ id: user.id, username: user.username, role: user.role, active: user.active });
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const text = (value, limit) => String(value || '').trim().slice(0, limit);
+  const reply = (status, body) => ({ status, body });
+  const fail = (status, message) => reply(status, { error: message });
+
+  async function write(state) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(state, KEY);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+
+  async function initialState() {
+    const accounts = [];
+    for (const [username, password, role] of SEED) accounts.push(await newAccount(username, password, role));
+    return {
+      accounts,
+      localUser: null,
+      localSessionExpires: null,
+      data: {
+        config: { name: 'Madrasah Diniyah Takmiliyah', address: 'Alamat madrasah dapat diubah melalui Pengaturan', logo: '' },
+        students: [],
+        attendance: [],
+        nextCode: 1
+      }
+    };
+  }
+
+  async function read() {
+    const db = await openDb();
+    const stored = await new Promise((resolve, reject) => {
+      const request = db.transaction(STORE).objectStore(STORE).get(KEY);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    if (stored) return stored;
+    const state = await initialState();
+    await write(state);
+    return state;
+  }
+
+  const witaNow = () => {
+    const now = new Date();
+    const parts = {};
+    for (const part of new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Makassar',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(now)) parts[part.type] = part.value;
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}:${parts.second}`, iso: now.toISOString() };
+  };
+
+  async function localRequest(url, method = 'GET', body = {}) {
+    const path = new URL(url, location.href).pathname;
+    const state = await read();
+    const data = state.data;
+
+    if (method === 'POST' && path === '/api/login') {
+      const account = state.accounts.find(item => item.active && item.username.toLowerCase() === text(body.username, 70).toLowerCase());
+      if (!account || account.hash !== await digest(String(body.password || ''), account.salt)) return fail(401, 'Username atau password salah.');
+      state.localUser = cleanUser(account);
+      state.localSessionExpires = Date.now() + 8 * 60 * 60 * 1000;
+      await write(state);
+      return reply(200, { user: state.localUser });
+    }
+    if (method === 'POST' && path === '/api/logout') {
+      state.localUser = null;
+      state.localSessionExpires = null;
+      await write(state);
+      return reply(200, { ok: true });
+    }
+    if (state.localUser && (!state.localSessionExpires || state.localSessionExpires < Date.now())) {
+      state.localUser = null;
+      state.localSessionExpires = null;
+      await write(state);
+    }
+    if (!state.localUser) return fail(401, 'Silakan login terlebih dahulu.');
+    const user = state.localUser;
+    if (method === 'GET' && path === '/api/me') return reply(200, { user });
+    if (method === 'GET' && path === '/api/data') {
+      return reply(200, {
+        user,
+        config: data.config,
+        students: data.students,
+        attendance: data.attendance,
+        users: user.role === 'admin' ? state.accounts.map(cleanUser) : []
+      });
+    }
+
+    if (method === 'POST' && path === '/api/students') {
+      const nis = text(body.nis, 40), name = text(body.name, 120);
+      if (!nis || !name) return fail(400, 'NIS dan nama wajib diisi.');
+      if (data.students.some(student => student.nis.toLowerCase() === nis.toLowerCase())) return fail(409, 'NIS sudah terdaftar.');
+      const barcode = String(data.nextCode++).padStart(9, '0');
+      const student = {
+        id: crypto.randomUUID(), nis, name, kelas: text(body.kelas, 60),
+        gender: text(body.gender, 20) || 'Laki-laki', parent: text(body.parent, 120),
+        barcode, createdBy: user.username
+      };
+      data.students.push(student);
+      await write(state);
+      return reply(201, { student });
+    }
+
+    const studentMatch = path.match(/^\/api\/students\/([a-f0-9-]+)$/);
+    if (studentMatch) {
+      const student = data.students.find(item => item.id === studentMatch[1]);
+      if (!student) return fail(404, 'Santri tidak ditemukan.');
+      if (method === 'PUT') {
+        const nis = text(body.nis, 40), name = text(body.name, 120);
+        if (!nis || !name) return fail(400, 'NIS dan nama wajib diisi.');
+        if (data.students.some(item => item.id !== student.id && item.nis.toLowerCase() === nis.toLowerCase())) return fail(409, 'NIS sudah terdaftar.');
+        Object.assign(student, { nis, name, kelas: text(body.kelas, 60), gender: text(body.gender, 20) || 'Laki-laki', parent: text(body.parent, 120) });
+        await write(state);
+        return reply(200, { student });
+      }
+      if (method === 'DELETE') {
+        if (user.role !== 'admin') return fail(403, 'Hanya admin yang diizinkan.');
+        data.students = data.students.filter(item => item.id !== student.id);
+        await write(state);
+        return reply(200, { ok: true });
+      }
+    }
+
+    if (method === 'POST' && path === '/api/attendance') {
+      const code = text(body.code, 80).toUpperCase();
+      const student = data.students.find(item => item.barcode === code || item.nis.toUpperCase() === code);
+      if (!student) return fail(404, 'Barcode atau NIS tidak terdaftar.');
+      const now = witaNow();
+      if (data.attendance.some(item => item.studentId === student.id && item.date === now.date)) return fail(409, `${student.name} sudah tercatat hadir hari ini.`);
+      const attendance = {
+        id: crypto.randomUUID(), studentId: student.id, name: student.name, nis: student.nis,
+        barcode: student.barcode, date: now.date, time: now.time, iso: now.iso,
+        by: user.username, status: 'Hadir'
+      };
+      data.attendance.unshift(attendance);
+      await write(state);
+      return reply(201, { attendance, student });
+    }
+
+    if (method === 'POST' && path === '/api/config') {
+      if (user.role !== 'admin') return fail(403, 'Hanya admin yang diizinkan.');
+      const logo = typeof body.logo === 'string' && body.logo.length < 800000 &&
+        /^data:image\/(png|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(body.logo) ? body.logo : '';
+      data.config = {
+        name: text(body.name, 130) || 'Madrasah Diniyah Takmiliyah',
+        address: text(body.address, 250),
+        logo
+      };
+      await write(state);
+      return reply(200, { config: data.config });
+    }
+
+    if (method === 'POST' && path === '/api/account/self') {
+      const account = state.accounts.find(item => item.id === user.id);
+      if (!account || typeof body.currentPassword !== 'string' || account.hash !== await digest(body.currentPassword, account.salt)) return fail(403, 'Password lama salah.');
+      const username = text(body.username, 70);
+      if (username.length < 2) return fail(400, 'Username harus 2–70 karakter.');
+      if (state.accounts.some(item => item.id !== account.id && item.username.toLowerCase() === username.toLowerCase())) return fail(409, 'Username sudah digunakan.');
+      if (body.newPassword && (body.newPassword.length < 8 || body.newPassword.length > 128)) return fail(400, 'Password baru minimal 8 karakter.');
+      account.username = username;
+      if (body.newPassword) {
+        account.salt = crypto.getRandomValues(new Uint8Array(16));
+        account.hash = await digest(body.newPassword, account.salt);
+      }
+      state.localUser = cleanUser(account);
+      await write(state);
+      return reply(200, { user: state.localUser });
+    }
+
+    if (method === 'POST' && path === '/api/users') {
+      if (user.role !== 'admin') return fail(403, 'Hanya admin yang diizinkan.');
+      const username = text(body.username, 70);
+      if (state.accounts.length >= 12) return fail(400, 'Batas 12 akun.');
+      if (username.length < 2 || typeof body.password !== 'string' || body.password.length < 8 || body.password.length > 128) return fail(400, 'Username min. 2 dan password min. 8 karakter.');
+      if (state.accounts.some(item => item.username.toLowerCase() === username.toLowerCase())) return fail(409, 'Username digunakan.');
+      const account = await newAccount(username, body.password, body.role === 'admin' ? 'admin' : 'petugas');
+      state.accounts.push(account);
+      await write(state);
+      return reply(201, { user: cleanUser(account) });
+    }
+
+    const userMatch = path.match(/^\/api\/users\/([a-f0-9-]+)$/);
+    if (userMatch && method === 'DELETE') {
+      if (user.role !== 'admin') return fail(403, 'Hanya admin yang diizinkan.');
+      const account = state.accounts.find(item => item.id === userMatch[1]);
+      if (!account) return fail(404, 'User tidak ditemukan.');
+      if (account.id === user.id) return fail(403, 'Tidak dapat menghapus akun sendiri.');
+      state.accounts = state.accounts.filter(item => item.id !== account.id);
+      await write(state);
+      return reply(200, { ok: true });
+    }
+
+    return fail(404, 'Endpoint tidak ditemukan.');
+  }
+
+  window.OfflineStore = {
+    localRequest,
+    recordOnlineLogin: async () => {},
+    recordOnlineData: async () => {},
+    recordOnlineAccount: async () => {},
+    sync: async () => ({ count: 0 }),
+    pending: async () => 0
+  };
+})();
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={user:null,config:null,students:[],attendance:[],users:[],page:'dashboard',camera:null,running:false,busy:false,lastScan:'',lastScanAt:0};
+const titles={dashboard:['Dashboard Kehadiran','Pantau kegiatan dan presensi santri setiap hari.'],scan:['Pemindai Barcode','Scan kartu santri untuk mencatat waktu kehadiran.'],students:['Data Santri','Kelola identitas, kode unik, dan kartu barcode.'],attendance:['Rekap Absensi','Lihat daftar hadir beserta tanggal dan waktu.'],settings:['Pengaturan Sistem','Sesuaikan identitas lembaga dan kelola akses pengguna.']};
+let serverReachable=true;
+const witaDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function today(){const p={};for(const a of new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()))p[a.type]=a.value;return `${p.year}-${p.month}-${p.day}`;}
+function clock(){const d=new Date();$('live-clock').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d)+' WITA';$('date-chip').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Makassar',day:'numeric',month:'long',year:'numeric'}).format(d);}
+let toastTimer;function toast(message){$('toast').textContent=message;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3400);}
+async function request(url,method='GET',body){
+  if(window.STANDALONE_OFFLINE)return standaloneFetch(url,method,body);
+  const options={method,headers:body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:body?JSON.stringify(body):undefined};
+  let res;
+  if(navigator.onLine&&url!=='/api/login'&&url!=='/api/logout'&&await OfflineStore.pending()){
+    const synced=await OfflineStore.sync(item=>fetch(item.url,{method:item.method,headers:item.body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:item.body?JSON.stringify(item.body):undefined}));
+    if(synced.pending){serverReachable=Boolean(synced.error);return offlineResponse(url,method,body);}
+  }
+  async function standaloneFetch(url,method,body){
+    const result=await OfflineStore.localRequest(url,method,body);
+    if(result.status<200||result.status>=300)throw Error(result.body.error||'Permintaan gagal');
+    return result.body;
+  }
+  try{
+    res=await fetch(url,options);
+  }catch(error){
+    if(!(error instanceof TypeError))throw error;
+    serverReachable=false;
+    return offlineResponse(url,method,body);
+  }
+  serverReachable=true;
+  let json;try{json=await res.json();}catch{throw Error('Server tidak memberi respons JSON.');}
+  if(!res.ok){if(res.status===401&&url!=='/api/login')showLogin();throw Error(json.error||'Permintaan gagal');}
+  if(url==='/api/login')await OfflineStore.recordOnlineLogin(body.username,body.password,json.user);
+  if(url==='/api/data')await OfflineStore.recordOnlineData(json);
+  if(url==='/api/account/self')await OfflineStore.recordOnlineAccount(json.user.username,body.newPassword||body.currentPassword,json.user);
+  if(url==='/api/logout')await OfflineStore.localRequest(url,method,body);
+  updateConnectionStatus();
+  return json;
+}
+async function offlineResponse(url,method,body){
+  const result=await OfflineStore.localRequest(url,method,body);
+  if(result.status===401&&url!=='/api/login')showLogin();
+  if(result.status<200||result.status>=300)throw Error(result.body.error||'Permintaan gagal');
+  updateConnectionStatus();
+  return result.body;
+}
+async function updateConnectionStatus(){
+  const el=$('connection-status');if(!el)return;
+  if(window.STANDALONE_OFFLINE){el.classList.remove('offline','pending');el.classList.add('standalone');el.textContent='Mandiri · tersimpan di perangkat';return;}
+  const pending=await OfflineStore.pending();
+  const online=navigator.onLine&&serverReachable;
+  el.classList.toggle('offline',!online);
+  el.classList.toggle('pending',pending>0);
+  el.textContent=!online?`Offline · ${pending} perubahan tersimpan`:pending?`Online · ${pending} perubahan menunggu sinkronisasi`:'Online · data tersinkron';
+}
+async function syncPending(){
+  if(window.STANDALONE_OFFLINE)return updateConnectionStatus();
+  if(!navigator.onLine)return updateConnectionStatus();
+  const result=await OfflineStore.sync(item=>fetch(item.url,{method:item.method,headers:item.body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:item.body?JSON.stringify(item.body):undefined}));
+  if(result.pending)serverReachable=Boolean(result.error);
+  else serverReachable=true;
+  await updateConnectionStatus();
+  if(result.error)toast(result.error);
+  if(result.count&&result.pending===0&&state.user){await refresh();toast(`${result.count} perubahan offline berhasil disinkronkan.`);}
+}
+async function refresh(){const x=await request('/api/data');Object.assign(state,{user:x.user,config:x.config,students:x.students,attendance:x.attendance,users:x.users});$('user-label').textContent=x.user.username;$('role-label').textContent=x.user.role==='admin'?'Administrator':'Petugas';$('school-name-mini').textContent=x.config.name;const brand=document.querySelector('.sidebar .badge-logo');if(brand)brand.innerHTML=x.config.logo?`<img alt="Logo" src="${x.config.logo}">`:'۞';document.querySelectorAll('.admin-only').forEach(el=>el.hidden=x.user.role!=='admin');render();}
+function showLogin(){$('login-screen').hidden=false;$('app').hidden=true;stopCamera();state.user=null;}
+async function showApp(){$('login-screen').hidden=true;$('app').hidden=false;await refresh();navigate('dashboard');}
+function navigate(page){if(!titles[page])return;if(state.page==='scan'&&page!=='scan')stopCamera();state.page=page;document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!==`page-${page}`);document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.page===page));$('page-title').textContent=titles[page][0];$('page-sub').textContent=titles[page][1];$('crumb-page').textContent=titles[page][0];document.querySelector('.sidebar').classList.remove('open');render();if(page==='scan')$('scan-code').focus();}
+function render(){if(!state.user)return;({dashboard:renderDashboard,students:renderStudents,attendance:renderAttendance,settings:renderSettings,scan:()=>{}}[state.page])();}
+function renderDashboard(){const now=today(),present=new Set(state.attendance.filter(a=>a.date===now&&state.students.some(s=>s.id===a.studentId)).map(a=>a.studentId));$('stat-students').textContent=state.students.length;$('stat-present').textContent=present.size;$('stat-missing').textContent=Math.max(0,state.students.length-present.size);$('stat-rate').textContent=state.students.length?Math.round(present.size/state.students.length*100)+'%':'0%';$('recent-list').innerHTML=state.attendance.slice(0,7).map(a=>`<div class="recent-item"><span class="initial">${esc(a.name.slice(0,1).toUpperCase())}</span><div><strong>${esc(a.name)}</strong><small>${esc(a.date)} · ${esc(a.nis)} · oleh ${esc(a.by)}</small></div><b>${esc(a.time)}</b></div>`).join('')||'<div class="empty">Belum ada data kehadiran.</div>';}
+function renderStudents(){const q=$('search-student').value.trim().toLowerCase();const list=state.students.filter(s=>[s.name,s.nis,s.kelas,s.barcode].some(x=>(x||'').toLowerCase().includes(q)));$('student-total').textContent=`${list.length} / ${state.students.length} santri`;$('student-table').innerHTML=list.map(st=>`<tr><td><b>${esc(st.nis)}</b></td><td>${esc(st.name)}</td><td>${esc(st.kelas||'–')}</td><td><code>${esc(st.barcode)}</code></td><td><div class="row-buttons"><button class="outline" data-card="${st.id}">▣ Kartu</button><button class="outline" data-edit="${st.id}">Edit</button>${state.user.role==='admin'?`<button class="danger" data-delete="${st.id}">Hapus</button>`:''}</div></td></tr>`).join('')||'<tr><td class="empty" colspan="5">Santri belum tersedia atau tidak ditemukan.</td></tr>';}
+function attendanceFiltered(){const date=$('filter-date').value;return state.attendance.filter(a=>!date||a.date===date);}
+function renderAttendance(){const rows=attendanceFiltered();$('attendance-total').textContent=rows.length+' catatan';$('attendance-table').innerHTML=rows.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.time)}</td><td>${esc(a.nis)}</td><td><b>${esc(a.name)}</b></td><td><span class="status">${esc(a.status)}</span></td><td>${esc(a.by)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada absensi untuk tanggal tersebut.</td></tr>';}
+function renderLogoPreview(){$('logo-preview').innerHTML=state.config.logo?`<img alt="Logo lembaga" src="${state.config.logo}">`:'Belum ada logo';}function renderSettings(){$('self-name').value=state.user.username;$('config-name').value=state.config.name;$('config-address').value=state.config.address;renderLogoPreview();$('user-list').innerHTML=state.users.map(u=>`<div class="users-row"><div><b>${esc(u.username)}</b><small>${u.role==='admin'?'Administrator':'Petugas'}</small></div>${u.id===state.user.id?'<small>Akun saya</small>':`<button class="danger" data-remove-user="${u.id}">Hapus</button>`}</div>`).join('');}
+// Code 39, digits only: quiet zones, start/stop sentinel, 9 elements per symbology character.
+const CODE39={
+'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw',
+'5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','*':'nwnnwnwnn'
+};
+function barcodeSvg(number){if(!/^\d{9}$/.test(number))throw Error('Format barcode tidak valid');const bits='*'+number+'*',rects=[];let x=24;for(const ch of bits){let bar=true;for(const el of CODE39[ch]){const w=el==='w'?6:2;if(bar)rects.push(`<rect x="${x}" y="10" width="${w}" height="80" fill="#111"/>`);x+=w;bar=!bar;}x+=2;}return`<svg viewBox="0 0 ${x+24} 100" role="img" aria-label="Barcode ${number}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="white"/>${rects.join('')}</svg>`;}
+function studentModal(s){$('student-dialog-title').textContent=s?'Edit Santri':'Tambah Santri';$('student-id').value=s?.id||'';for(const [id,v] of [['s-nis',s?.nis||''],['s-name',s?.name||''],['s-kelas',s?.kelas||''],['s-gender',s?.gender||'Laki-laki'],['s-parent',s?.parent||'']])$(id).value=v;$('dialog-student').showModal();}
+function cardModal(s){$('print-card').innerHTML=`<div class="card-headline">${state.config.logo?`<img alt="Logo" src="${state.config.logo}">`:''}<div><strong>${esc(state.config.name)}</strong><span>KARTU ABSENSI SANTRI</span></div></div><div class="divider"></div><h3>${esc(s.name)}</h3><small>NIS ${esc(s.nis)} · Kelas ${esc(s.kelas||'–')}</small>${barcodeSvg(s.barcode)}<b class="barcode-number">${esc(s.barcode)}</b><p>Scan barcode ini untuk mencatat kedatangan.</p>`;$('dialog-card').showModal();}
+async function markPresent(code){const val=String(code||'').trim();if(!val||state.busy)return;state.busy=true;try{const res=await request('/api/attendance','POST',{code:val});$('scan-result').className='scan-result success';$('scan-result').innerHTML=`<span class="big-check">✓</span><b>Berhasil! ${esc(res.student.name)}</b><p>NIS ${esc(res.student.nis)} · ${esc(res.attendance.date)} · ${esc(res.attendance.time)} WITA</p>`;$('scan-code').value='';toast(`Hadir tercatat: ${res.student.name}`);await refresh();}catch(e){$('scan-result').className='scan-result error';$('scan-result').innerHTML=`<span class="big-check">!</span><b>Tidak dapat mencatat</b><p>${esc(e.message)}</p>`;toast(e.message);}finally{state.busy=false;$('scan-code').focus();}}
+async function startCamera(){if(state.running)return;if(!navigator.mediaDevices?.getUserMedia||!('BarcodeDetector' in window)){toast('Browser tidak mendukung pemindai kamera. Gunakan scanner USB/manual.');return;}try{const formats=await BarcodeDetector.getSupportedFormats();if(!formats.includes('code_39')){toast('Browser ini tidak mendukung barcode Code39 melalui kamera.');return;}const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});state.camera=stream;$('camera-video').srcObject=stream;await $('camera-video').play();state.running=true;$('camera-hint').textContent='Arahkan barcode ke kotak pemindai';const detector=new BarcodeDetector({formats:['code_39']});let last=0;async function frame(t){if(!state.running)return;if(t-last>450){last=t;try{const found=await detector.detect($('camera-video'));if(found.length){const value=found[0].rawValue.trim();if(value!==state.lastScan||Date.now()-state.lastScanAt>2500){state.lastScan=value;state.lastScanAt=Date.now();await markPresent(value);}}}catch{/* frame belum siap */}}if(state.running)requestAnimationFrame(frame);}requestAnimationFrame(frame);}catch(e){stopCamera();toast('Kamera gagal dibuka: '+e.message);}}
+function stopCamera(){state.running=false;if(state.camera){state.camera.getTracks().forEach(track=>track.stop());state.camera=null;}$('camera-video').srcObject=null;$('camera-hint').textContent='Kamera belum aktif';}
+function csvDownload(){const list=attendanceFiltered();const table=[['Tanggal','Jam WITA','NIS','Nama','Status','Petugas'],...list.map(a=>[a.date,a.time,a.nis,a.name,a.status,a.by])];const csv=table.map(row=>row.map(x=>{let t=String(x??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Rekap_Absensi_Santri.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function bind(){document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));$('toggle-menu').addEventListener('click',()=>document.querySelector('.sidebar').classList.toggle('open'));$('login-form').addEventListener('submit',async e=>{e.preventDefault();$('login-error').textContent='';try{await request('/api/login','POST',{username:$('login-user').value,password:$('login-pass').value});$('login-pass').value='';await showApp();}catch(err){$('login-error').textContent=err.message;}});$('logout').addEventListener('click',async()=>{try{await request('/api/logout','POST',{});}catch{}showLogin();});$('add-student').addEventListener('click',()=>studentModal(null));for(const id of ['close-student','cancel-student'])$(id).addEventListener('click',()=>$('dialog-student').close());$('student-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('student-id').value,payload={nis:$('s-nis').value,name:$('s-name').value,kelas:$('s-kelas').value,gender:$('s-gender').value,parent:$('s-parent').value};try{const r=await request(id?'/api/students/'+id:'/api/students',id?'PUT':'POST',payload);$('dialog-student').close();await refresh();toast('Data santri tersimpan.');if(!id)cardModal(r.student);}catch(err){toast(err.message);}});$('student-table').addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;const id=btn.dataset.card||btn.dataset.edit||btn.dataset.delete,st=state.students.find(s=>s.id===id);if(!st)return;if(btn.dataset.card)cardModal(st);else if(btn.dataset.edit)studentModal(st);else if(btn.dataset.delete&&confirm(`Hapus ${st.name}? Riwayat absensi sebelumnya dipertahankan.`)){try{await request('/api/students/'+id,'DELETE');await refresh();toast('Santri dihapus.');}catch(err){toast(err.message);}}});for(const id of ['close-card','close-card-2'])$(id).addEventListener('click',()=>$('dialog-card').close());$('print-barcode').addEventListener('click',()=>window.print());$('search-student').addEventListener('input',renderStudents);$('filter-date').addEventListener('change',renderAttendance);$('show-all').addEventListener('click',()=>{$('filter-date').value='';renderAttendance();});$('export-csv').addEventListener('click',csvDownload);$('scan-form').addEventListener('submit',e=>{e.preventDefault();markPresent($('scan-code').value);});$('start-camera').addEventListener('click',startCamera);$('stop-camera').addEventListener('click',stopCamera);
+$('config-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/config','POST',{name:$('config-name').value,address:$('config-address').value,logo:state.config.logo});await refresh();toast('Identitas madrasah diperbarui.');}catch(err){toast(err.message);}});$('config-logo').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg'].includes(f.type)||f.size>450000){toast('Logo harus JPG/PNG maks. 450KB');return;}const r=new FileReader();r.onload=()=>{state.config.logo=r.result;renderLogoPreview();toast('Logo dipilih. Klik Simpan Pengaturan.');};r.readAsDataURL(f);});$('clear-logo').addEventListener('click',()=>{state.config.logo='';renderLogoPreview();toast('Klik Simpan Pengaturan untuk menyimpan perubahan.');});$('self-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/account/self','POST',{username:$('self-name').value,currentPassword:$('self-old').value,newPassword:$('self-new').value});$('self-old').value='';$('self-new').value='';await refresh();toast('Akun diperbarui.');}catch(err){toast(err.message);}});$('add-user-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/users','POST',{username:$('new-user').value,password:$('new-pass').value,role:$('new-role').value});$('add-user-form').reset();await refresh();toast('Akun ditambahkan.');}catch(err){toast(err.message);}});$('user-list').addEventListener('click',async e=>{const btn=e.target.closest('[data-remove-user]');if(!btn)return;const u=state.users.find(x=>x.id===btn.dataset.removeUser);if(!u||!confirm(`Hapus akun ${u.username}?`))return;try{await request('/api/users/'+u.id,'DELETE');await refresh();toast('Akun dihapus.');}catch(err){toast(err.message);}});}
+bind();clock();setInterval(clock,1000);updateConnectionStatus();if(!window.STANDALONE_OFFLINE&&'serviceWorker'in navigator)navigator.serviceWorker.register('/service-worker.js').catch(()=>{});window.addEventListener('online',()=>{serverReachable=true;syncPending();});window.addEventListener('offline',updateConnectionStatus);request('/api/me').then(showApp).catch(()=>showLogin());
+
+</script></body></html>

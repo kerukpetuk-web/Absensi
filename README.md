@@ -10,6 +10,11 @@ Sistem berbasis **Node.js**, tanpa paket pihak ketiga. Login diperiksa di server
 - Akun/password dan pengaturan identitas memerlukan koneksi server; fitur tersebut tetap tersedia saat online. Login offline hanya dapat dilakukan untuk akun yang sebelumnya berhasil login di perangkat itu.
 - Data offline tersimpan lokal di browser dan tidak dibagikan antarperangkat sampai tersinkron. Lakukan backup server seperti biasa; cache offline bukan pengganti backup database.
 
+## Edisi satu file HTML
+- Buka `HadirSantri-mandiri.html` langsung di browser; tidak perlu Node.js/server atau koneksi internet. Seluruh fitur data santri, absensi, kartu barcode, pengaturan, dan akun bekerja pada perangkat tersebut.
+- Data dan akun hanya tersimpan di penyimpanan browser perangkat itu. Edisi mandiri tidak menyinkronkan data dengan server atau perangkat lain; data hilang jika penyimpanan browser dihapus.
+- Login mandiri adalah perlindungan dasar pada perangkat, bukan pengganti autentikasi server. Jangan gunakan pada perangkat bersama atau tidak tepercaya.
+
 ## Menjalankan di Windows
 1. Instal **Node.js 20 atau yang lebih baru**.
 2. Ekstrak folder ZIP ini.
