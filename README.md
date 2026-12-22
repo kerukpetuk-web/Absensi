@@ -14,6 +14,8 @@ Sistem berbasis **Node.js**, tanpa paket pihak ketiga. Login diperiksa di server
 - Buka `HadirSantri-mandiri.html` langsung di browser; tidak perlu Node.js/server atau koneksi internet. Seluruh fitur data santri, absensi, kartu barcode, pengaturan, dan akun bekerja pada perangkat tersebut.
 - Data dan akun hanya tersimpan di penyimpanan browser perangkat itu. Edisi mandiri tidak menyinkronkan data dengan server atau perangkat lain; data hilang jika penyimpanan browser dihapus.
 - Login mandiri adalah perlindungan dasar pada perangkat, bukan pengganti autentikasi server. Jangan gunakan pada perangkat bersama atau tidak tepercaya.
+- Akun awal edisi mandiri: username `ahmad hilmi`, password `4hmad01#`. Petunjuk login juga tampil pada halaman masuk; ubah password segera melalui **Pengaturan & Akun**.
+- Admin edisi mandiri dapat mengunduh dan memulihkan backup JSON melalui **Pengaturan & Akun**. Backup memuat daftar santri, riwayat absensi, identitas lembaga, akun, dan hash password; pemulihan mengganti seluruh data lokal. Simpan file dengan aman.
 
 ## Menjalankan di Windows
 1. Instal **Node.js 20 atau yang lebih baru**.

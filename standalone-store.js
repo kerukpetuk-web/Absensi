@@ -3,6 +3,7 @@
   const DB_NAME = 'hadirsantri-standalone-v2';
   const STORE = 'state';
   const KEY = 'app';
+  const FALLBACK_KEY = 'hadirsantri-standalone-fallback';
   const SEED = [
     ['ahmad hilmi', '4hmad01#', 'admin'],
     ['tari', 'T4ri02#', 'petugas'],
@@ -10,6 +11,7 @@
     ['icaq', 'ic404#', 'petugas']
   ];
   let opening;
+  let useLocalStorage = !('indexedDB' in window);
 
   function openDb() {
     if (!opening) opening = new Promise((resolve, reject) => {
@@ -22,13 +24,22 @@
   }
 
   const digest = async (password, salt) => {
+    if (!crypto.subtle) throw new Error('Browser tidak mendukung login lokal yang aman. Buka file ini dengan browser modern.');
     const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 180000, hash: 'SHA-256' }, key, 256);
     return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('');
   };
+  const uuid = () => {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  };
   const newAccount = async (username, password, role) => {
     const salt = crypto.getRandomValues(new Uint8Array(16));
-    return { id: crypto.randomUUID(), username, role, salt, hash: await digest(password, salt), active: true };
+    return { id: uuid(), username, role, salt, hash: await digest(password, salt), active: true };
   };
   const cleanUser = user => ({ id: user.id, username: user.username, role: user.role, active: user.active });
   const copy = value => JSON.parse(JSON.stringify(value));
@@ -37,14 +48,26 @@
   const fail = (status, message) => reply(status, { error: message });
 
   async function write(state) {
-    const db = await openDb();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).put(state, KEY);
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error);
-      tx.onabort = () => reject(tx.error);
-    });
+    if (!useLocalStorage) {
+      try {
+        const db = await openDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(state, KEY);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error);
+        });
+        return;
+      } catch {
+        useLocalStorage = true;
+      }
+    }
+    try {
+      localStorage.setItem(FALLBACK_KEY, JSON.stringify(state));
+    } catch {
+      throw new Error('Browser memblokir penyimpanan aplikasi. Unduh file HTML lalu buka langsung di browser, bukan di pratinjau file.');
+    }
   }
 
   async function initialState() {
@@ -64,12 +87,30 @@
   }
 
   async function read() {
-    const db = await openDb();
-    const stored = await new Promise((resolve, reject) => {
-      const request = db.transaction(STORE).objectStore(STORE).get(KEY);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
+    let stored;
+    if (!useLocalStorage) {
+      try {
+        const db = await openDb();
+        stored = await new Promise((resolve, reject) => {
+          const request = db.transaction(STORE).objectStore(STORE).get(KEY);
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      } catch {
+        useLocalStorage = true;
+      }
+    }
+    if (useLocalStorage) {
+      try {
+        stored = JSON.parse(localStorage.getItem(FALLBACK_KEY) || 'null');
+        if (stored) stored.accounts = stored.accounts.map(account => ({
+          ...account,
+          salt: account.salt instanceof Uint8Array ? account.salt : new Uint8Array(Array.isArray(account.salt) ? account.salt : Object.values(account.salt || {}))
+        }));
+      } catch {
+        throw new Error('Penyimpanan browser tidak dapat dibaca. Coba buka file ini di Chrome, Edge, atau Firefox.');
+      }
+    }
     if (stored) return stored;
     const state = await initialState();
     await write(state);
@@ -135,7 +176,7 @@
       if (data.students.some(student => student.nis.toLowerCase() === nis.toLowerCase())) return fail(409, 'NIS sudah terdaftar.');
       const barcode = String(data.nextCode++).padStart(9, '0');
       const student = {
-        id: crypto.randomUUID(), nis, name, kelas: text(body.kelas, 60),
+        id: uuid(), nis, name, kelas: text(body.kelas, 60),
         gender: text(body.gender, 20) || 'Laki-laki', parent: text(body.parent, 120),
         barcode, createdBy: user.username
       };
@@ -171,7 +212,7 @@
       const now = witaNow();
       if (data.attendance.some(item => item.studentId === student.id && item.date === now.date)) return fail(409, `${student.name} sudah tercatat hadir hari ini.`);
       const attendance = {
-        id: crypto.randomUUID(), studentId: student.id, name: student.name, nis: student.nis,
+        id: uuid(), studentId: student.id, name: student.name, nis: student.nis,
         barcode: student.barcode, date: now.date, time: now.time, iso: now.iso,
         by: user.username, status: 'Hadir'
       };
@@ -236,8 +277,72 @@
     return fail(404, 'Endpoint tidak ditemukan.');
   }
 
+  async function exportBackup() {
+    const state = await read();
+    return {
+      format: 'hadirsantri-standalone-backup',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      accounts: state.accounts.map(account => ({
+        ...cleanUser(account),
+        salt: Array.from(account.salt),
+        hash: account.hash
+      })),
+      data: state.data
+    };
+  }
+
+  async function importBackup(backup) {
+    if (!backup || backup.format !== 'hadirsantri-standalone-backup' || backup.version !== 1 ||
+        !Array.isArray(backup.accounts) || !backup.accounts.length || backup.accounts.length > 12 ||
+        !backup.data || typeof backup.data !== 'object' ||
+        !backup.data.config || !Array.isArray(backup.data.students) || !Array.isArray(backup.data.attendance)) {
+      throw new Error('File backup tidak valid atau formatnya tidak didukung.');
+    }
+    const accounts = backup.accounts.map(account => {
+      const salt = Array.isArray(account.salt) ? new Uint8Array(account.salt) : null;
+      if (!account.id || !/^[a-f0-9]{64}$/i.test(account.hash || '') || !salt || salt.length !== 16 ||
+          typeof account.username !== 'string' || account.username.length < 2 ||
+          !['admin', 'petugas'].includes(account.role)) {
+        throw new Error('Data akun pada file backup tidak valid.');
+      }
+      return { id: account.id, username: account.username, role: account.role, active: account.active !== false, salt, hash: account.hash };
+    });
+    if (!accounts.some(account => account.role === 'admin')) throw new Error('Backup harus memiliki setidaknya satu akun administrator.');
+    const { config, students, attendance } = backup.data;
+    if (typeof config.name !== 'string' || typeof config.address !== 'string' || typeof config.logo !== 'string' ||
+        config.logo.length >= 800000 || (config.logo && !/^data:image\/(png|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(config.logo)) ||
+        students.some(student => !student || typeof student.id !== 'string' || typeof student.nis !== 'string' ||
+          typeof student.name !== 'string' || !student.name || !/^\d{9}$/.test(student.barcode || '')) ||
+        attendance.some(entry => !entry || typeof entry.id !== 'string' || typeof entry.studentId !== 'string' ||
+          typeof entry.name !== 'string' || typeof entry.nis !== 'string' || typeof entry.date !== 'string' ||
+          typeof entry.time !== 'string' || typeof entry.by !== 'string' || typeof entry.status !== 'string')) {
+      throw new Error('Data santri, absensi, atau pengaturan pada file backup tidak valid.');
+    }
+    if (new Set(students.map(student => student.id)).size !== students.length ||
+        new Set(students.map(student => student.barcode)).size !== students.length) {
+      throw new Error('File backup berisi NIS/barcode santri yang duplikat.');
+    }
+    const state = {
+      accounts,
+      localUser: null,
+      localSessionExpires: null,
+      data: {
+        config: { name: config.name.slice(0, 130), address: config.address.slice(0, 250), logo: config.logo },
+        students: backup.data.students,
+        attendance: backup.data.attendance,
+        nextCode: Number.isSafeInteger(backup.data.nextCode) && backup.data.nextCode > 0
+          ? backup.data.nextCode
+          : students.reduce((next, student) => Math.max(next, Number(student.barcode) + 1), 1)
+      }
+    };
+    await write(state);
+  }
+
   window.OfflineStore = {
     localRequest,
+    exportBackup,
+    importBackup,
     recordOnlineLogin: async () => {},
     recordOnlineData: async () => {},
     recordOnlineAccount: async () => {},
