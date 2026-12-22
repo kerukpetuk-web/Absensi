@@ -11,6 +11,7 @@
     ['icaq', 'ic404#', 'petugas']
   ];
   let opening;
+  let initializing;
   let useLocalStorage = !('indexedDB' in window);
 
   function openDb() {
@@ -168,6 +169,37 @@
     };
   }
 
+  async function createInitialIfMissing(candidate) {
+    if (useLocalStorage) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(FALLBACK_KEY) || 'null');
+        if (existing) return existing;
+        localStorage.setItem(FALLBACK_KEY, JSON.stringify(candidate));
+        return candidate;
+      } catch {
+        throw new Error('Browser memblokir penyimpanan aplikasi. Unduh file HTML lalu buka langsung di browser.');
+      }
+    }
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      const objectStore = tx.objectStore(STORE);
+      let stored;
+      const request = objectStore.get(KEY);
+      request.onsuccess = () => {
+        stored = request.result;
+        if (!stored) {
+          objectStore.put(candidate, KEY);
+          stored = candidate;
+        }
+      };
+      request.onerror = () => reject(request.error);
+      tx.oncomplete = () => resolve(stored);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+
   async function read() {
     let stored;
     if (!useLocalStorage) {
@@ -209,9 +241,12 @@
       if (migrated) await write(stored);
       return stored;
     }
-    const state = await initialState();
-    await write(state);
-    return state;
+    if (!initializing) {
+      initializing = initialState()
+        .then(createInitialIfMissing)
+        .finally(() => { initializing = null; });
+    }
+    return initializing;
   }
 
   const witaNow = () => {
@@ -231,7 +266,7 @@
   };
 
   async function localRequest(url, method = 'GET', body = {}) {
-    const path = new URL(url, location.href).pathname;
+    const path = new URL(url, 'https://hadirsantri.invalid').pathname;
     const state = await read();
     const data = state.data;
 
