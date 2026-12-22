@@ -1,0 +1,65 @@
+{
+  "config": {
+    "name": "Madrasah Diniyah Takmiliyah",
+    "address": "Alamat madrasah dapat diubah melalui Pengaturan",
+    "logo": ""
+  },
+  "users": [
+    {
+      "id": "cc05fe43-e330-4da6-bd9d-fe3e932a40df",
+      "username": "ahmad hilmi",
+      "role": "admin",
+      "salt": "a29f751adf2baa5eb66d7d1d0c60e48d",
+      "hash": "f3c8bfd65d5111a3a206e8f93f372db11ffa881c936bb6f45d834ab793c6c54533d8cbf8b691ddf8490908516c56d1100580566f19de0ca34ed00db8be662687",
+      "active": true
+    },
+    {
+      "id": "d54318b5-6fcb-47c2-b801-8db4fa8d1922",
+      "username": "tari",
+      "role": "petugas",
+      "salt": "19aae1932a0f8bfcf0ddf7c92f33667a",
+      "hash": "c49f0dd5a9e485d83f559ff679556c6dcb84048de61c6e4da49b808c88e8502076282c798669a1b276f34d66c347d7a15dfe51adbe8f10f5a7fd0efebf2d0742",
+      "active": true
+    },
+    {
+      "id": "81abc0c6-ca74-4e02-94ad-7bfc6ce6bedf",
+      "username": "amrul",
+      "role": "petugas",
+      "salt": "cb259c386e53a17885f1e0069efd15a4",
+      "hash": "324a6e6b7fccc1ab562b241060486327480f0840d32b66dd26c156808ec41038be82c7cd552d31e9b3d2b32d1221008b4008577edfe768d7eeba0e20a9f4c41d",
+      "active": true
+    },
+    {
+      "id": "9306d78d-0975-4db3-9095-6043946fc9f7",
+      "username": "icaq",
+      "role": "petugas",
+      "salt": "41d32898653279f2e62029ef0f05fa1d",
+      "hash": "02bb5a3c2824a5deaa693f9a8d621b4b7f14b3adc3d802d554ca35af6becea0d550a5f7b94476cea312fcbd04c9ff83528896df150236a5cfb4a2c378ec485a0",
+      "active": true
+    }
+  ],
+  "students": [
+    {
+      "id": "be992f33-8ecf-4549-ac36-d443115a96f2",
+      "nis": "09753528",
+      "name": "muhammad",
+      "kelas": "",
+      "gender": "Laki-laki",
+      "parent": "mantap",
+      "barcode": "000000001",
+      "createdBy": "ahmad hilmi"
+    },
+    {
+      "id": "114eab26-d0a6-4acc-a7ea-ee9800de3d66",
+      "nis": "03745984227",
+      "name": "mjcagacsak",
+      "kelas": "",
+      "gender": "Laki-laki",
+      "parent": "ljfewqoifwif",
+      "barcode": "000000002",
+      "createdBy": "ahmad hilmi"
+    }
+  ],
+  "attendance": [],
+  "nextCode": 3
+}
