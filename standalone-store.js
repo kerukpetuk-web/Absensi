@@ -23,12 +23,93 @@
     return opening;
   }
 
-  const digest = async (password, salt) => {
-    if (!crypto.subtle) throw new Error('Browser tidak mendukung login lokal yang aman. Buka file ini dengan browser modern.');
-    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 180000, hash: 'SHA-256' }, key, 256);
-    return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('');
-  };
+  const SHA256_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const rotateRight = (value, amount) => value >>> amount | value << (32 - amount);
+  function sha256(bytes) {
+    const length = Math.ceil((bytes.length + 9) / 64) * 64;
+    const padded = new Uint8Array(length);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    new DataView(padded.buffer).setUint32(length - 4, bytes.length * 8, false);
+    const hash = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const words = new Uint32Array(64);
+    for (let offset = 0; offset < padded.length; offset += 64) {
+      const view = new DataView(padded.buffer, offset, 64);
+      for (let i = 0; i < 16; i++) words[i] = view.getUint32(i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const x = words[i - 15], y = words[i - 2];
+        const s0 = rotateRight(x, 7) ^ rotateRight(x, 18) ^ (x >>> 3);
+        const s1 = rotateRight(y, 17) ^ rotateRight(y, 19) ^ (y >>> 10);
+        words[i] = (words[i - 16] + s0 + words[i - 7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,h] = hash;
+      for (let i = 0; i < 64; i++) {
+        const sum1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
+        const choice = (e & f) ^ (~e & g);
+        const t1 = (h + sum1 + choice + SHA256_K[i] + words[i]) >>> 0;
+        const sum0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
+        const majority = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (sum0 + majority) >>> 0;
+        [a,b,c,d,e,f,g,h] = [(t1 + t2) >>> 0,a,b,c,(d + t1) >>> 0,e,f,g];
+      }
+      hash[0]=(hash[0]+a)>>>0;hash[1]=(hash[1]+b)>>>0;hash[2]=(hash[2]+c)>>>0;hash[3]=(hash[3]+d)>>>0;
+      hash[4]=(hash[4]+e)>>>0;hash[5]=(hash[5]+f)>>>0;hash[6]=(hash[6]+g)>>>0;hash[7]=(hash[7]+h)>>>0;
+    }
+    const output = new Uint8Array(32), outputView = new DataView(output.buffer);
+    hash.forEach((value, index) => outputView.setUint32(index * 4, value, false));
+    return output;
+  }
+  const toHex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  const joinBytes = (a, b) => { const result = new Uint8Array(a.length + b.length); result.set(a); result.set(b, a.length); return result; };
+  function hmacSha256(key, message) {
+    let normalized = key.length > 64 ? sha256(key) : key;
+    if (normalized.length < 64) { const padded = new Uint8Array(64); padded.set(normalized); normalized = padded; }
+    const inner = new Uint8Array(64), outer = new Uint8Array(64);
+    for (let i = 0; i < 64; i++) { inner[i] = normalized[i] ^ 0x36; outer[i] = normalized[i] ^ 0x5c; }
+    return sha256(joinBytes(outer, sha256(joinBytes(inner, message))));
+  }
+  function pbkdf2(password, salt) {
+    const first = hmacSha256(password, joinBytes(salt, new Uint8Array([0, 0, 0, 1])));
+    let block = first;
+    for (let i = 1; i < 180000; i++) {
+      block = hmacSha256(password, block);
+      for (let j = 0; j < first.length; j++) first[j] ^= block[j];
+    }
+    return first;
+  }
+  async function makePasswordHash(password, salt) {
+    const bytes = new TextEncoder().encode(password);
+    if (crypto.subtle) {
+      try {
+        const key = await crypto.subtle.importKey('raw', bytes, 'PBKDF2', false, ['deriveBits']);
+        const result = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 180000, hash: 'SHA-256' }, key, 256);
+        return { hash: toHex(new Uint8Array(result)), hashAlgorithm: 'PBKDF2-SHA256' };
+      } catch {}
+    }
+    return { hash: toHex(sha256(joinBytes(salt, bytes))), hashAlgorithm: 'SHA256-SALTED' };
+  }
+  async function verifyPassword(password, account) {
+    const salt = account.salt instanceof Uint8Array ? account.salt : new Uint8Array(account.salt);
+    const bytes = new TextEncoder().encode(password);
+    if (account.hashAlgorithm === 'SHA256-SALTED') return toHex(sha256(joinBytes(salt, bytes))) === account.hash;
+    if (crypto.subtle) {
+      try {
+        const key = await crypto.subtle.importKey('raw', bytes, 'PBKDF2', false, ['deriveBits']);
+        const result = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 180000, hash: 'SHA-256' }, key, 256);
+        return toHex(new Uint8Array(result)) === account.hash;
+      } catch {}
+    }
+    return toHex(pbkdf2(bytes, salt)) === account.hash;
+  }
   const uuid = () => {
     if (crypto.randomUUID) return crypto.randomUUID();
     const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -39,7 +120,8 @@
   };
   const newAccount = async (username, password, role) => {
     const salt = crypto.getRandomValues(new Uint8Array(16));
-    return { id: uuid(), username, role, salt, hash: await digest(password, salt), active: true };
+    const credential = await makePasswordHash(password, salt);
+    return { id: uuid(), username, role, salt, ...credential, active: true };
   };
   const cleanUser = user => ({ id: user.id, username: user.username, role: user.role, active: user.active });
   const copy = value => JSON.parse(JSON.stringify(value));
@@ -111,7 +193,22 @@
         throw new Error('Penyimpanan browser tidak dapat dibaca. Coba buka file ini di Chrome, Edge, atau Firefox.');
       }
     }
-    if (stored) return stored;
+    if (stored) {
+      let migrated = false;
+      stored.accounts = stored.accounts.map(account => {
+        if (!account.hashAlgorithm) {
+          account.hashAlgorithm = account.algorithm === 'SHA256-SALTED' ? account.algorithm : 'PBKDF2-SHA256';
+          migrated = true;
+        }
+        if (account.algorithm) {
+          delete account.algorithm;
+          migrated = true;
+        }
+        return account;
+      });
+      if (migrated) await write(stored);
+      return stored;
+    }
     const state = await initialState();
     await write(state);
     return state;
@@ -140,7 +237,7 @@
 
     if (method === 'POST' && path === '/api/login') {
       const account = state.accounts.find(item => item.active && item.username.toLowerCase() === text(body.username, 70).toLowerCase());
-      if (!account || account.hash !== await digest(String(body.password || ''), account.salt)) return fail(401, 'Username atau password salah.');
+      if (!account || !await verifyPassword(String(body.password || ''), account)) return fail(401, 'Username atau password salah.');
       state.localUser = cleanUser(account);
       state.localSessionExpires = Date.now() + 8 * 60 * 60 * 1000;
       await write(state);
@@ -244,7 +341,7 @@
       account.username = username;
       if (body.newPassword) {
         account.salt = crypto.getRandomValues(new Uint8Array(16));
-        account.hash = await digest(body.newPassword, account.salt);
+        Object.assign(account, await makePasswordHash(body.newPassword, account.salt));
       }
       state.localUser = cleanUser(account);
       await write(state);
@@ -286,7 +383,8 @@
       accounts: state.accounts.map(account => ({
         ...cleanUser(account),
         salt: Array.from(account.salt),
-        hash: account.hash
+        hash: account.hash,
+        hashAlgorithm: account.hashAlgorithm || 'PBKDF2-SHA256'
       })),
       data: state.data
     };
@@ -301,12 +399,14 @@
     }
     const accounts = backup.accounts.map(account => {
       const salt = Array.isArray(account.salt) ? new Uint8Array(account.salt) : null;
+      const hashAlgorithm = account.hashAlgorithm || 'PBKDF2-SHA256';
       if (!account.id || !/^[a-f0-9]{64}$/i.test(account.hash || '') || !salt || salt.length !== 16 ||
+          !['PBKDF2-SHA256', 'SHA256-SALTED'].includes(hashAlgorithm) ||
           typeof account.username !== 'string' || account.username.length < 2 ||
           !['admin', 'petugas'].includes(account.role)) {
         throw new Error('Data akun pada file backup tidak valid.');
       }
-      return { id: account.id, username: account.username, role: account.role, active: account.active !== false, salt, hash: account.hash };
+      return { id: account.id, username: account.username, role: account.role, active: account.active !== false, salt, hash: account.hash, hashAlgorithm };
     });
     if (!accounts.some(account => account.role === 'admin')) throw new Error('Backup harus memiliki setidaknya satu akun administrator.');
     const { config, students, attendance } = backup.data;
